@@ -1,0 +1,151 @@
+// Prisma Schema for Nature Vital Wellness Center
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?   @db.Text
+  image       String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id              String      @id @default(uuid())
+  name            String
+  slug            String      @unique
+  subtitle        String?
+  description     String      @db.Text
+  benefits        String?     @db.Text
+  usageGuide      String?     @db.Text
+  price           Float
+  originalPrice   Float?
+  stock           Int         @default(50)
+  inStock         Boolean     @default(true)
+  isFeatured      Boolean     @default(false)
+  isBestSeller    Boolean     @default(false)
+  rating          Float       @default(5.0)
+  reviewCount     Int         @default(12)
+  image           String
+  galleryImages   String?     @db.Text
+  categorySlug    String
+  category        Category    @relation(fields: [categorySlug], references: [slug], onDelete: Cascade)
+  orderItems      OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Order {
+  id              String      @id @default(uuid())
+  orderNumber     String      @unique
+  customerName    String
+  customerPhone   String
+  customerEmail   String?
+  deliveryAddress String      @db.Text
+  city            String      @default("Nairobi")
+  paymentMethod   String      @default("M-PESA")
+  paymentStatus   String      @default("PENDING") // PENDING, PAID, FAILED
+  orderStatus     String      @default("PENDING") // PENDING, PROCESSING, SHIPPED, DELIVERED, CANCELLED
+  mpesaReceipt    String?
+  totalAmount     Float
+  subtotal        Float
+  deliveryFee     Float       @default(300)
+  notes           String?     @db.Text
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model OrderItem {
+  id          String   @id @default(uuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id])
+  productName String
+  quantity    Int
+  unitPrice   Float
+  totalPrice  Float
+  createdAt   DateTime @default(now())
+}
+
+model Consultation {
+  id               String   @id @default(uuid())
+  fullName         String
+  phone            String
+  email            String?
+  age              Int?
+  gender           String?
+  condition        String
+  preferredDate    String?
+  preferredTime    String?
+  message          String?  @db.Text
+  vitals           String?  @db.Text
+  triageNotes      String?  @db.Text
+  diagnosisNotes   String?  @db.Text
+  prescribedRemedy String?  @db.Text
+  status           String   @default("PENDING") // PENDING, CONFIRMED, COMPLETED, CANCELLED
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Inquiry {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model FAQ {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String   @db.Text
+  category  String   @default("General")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Testimonial {
+  id               String   @id @default(uuid())
+  patientName      String
+  location         String
+  conditionTreated String
+  reviewText       String   @db.Text
+  rating           Int      @default(5)
+  dateText         String
+  isApproved       Boolean  @default(true)
+  createdAt        DateTime @default(now())
+}
+
+model SiteSection {
+  id        String   @id @default(uuid())
+  sectionKey String  @unique
+  content   String   @db.LongText
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
