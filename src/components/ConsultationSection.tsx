@@ -45,7 +45,7 @@ export default function ConsultationSection() {
 
     const text = channel === "enquiries"
       ? "Hello Nature Vital Team, I would like to make an inquiry about natural remedies and health consultations."
-      : "Hello Dr. Simon Kitusawa, I would like to book an in-person / virtual health consultation.";
+      : "Hello Nature Vital Center, I would like to book an in-person / virtual health consultation.";
 
     const url = `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");

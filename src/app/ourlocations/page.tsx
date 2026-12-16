@@ -127,7 +127,7 @@ export default function OurLocationsPage() {
                   </a>
 
                   <a
-                    href={`https://wa.me/${loc.whatsapp || "254757590590"}?text=${encodeURIComponent(`Hello Dr. Simon Kitusawa, I would like to visit or inquire about the ${loc.town} clinic.`)}`}
+                    href={`https://wa.me/${loc.whatsapp || "254757590590"}?text=${encodeURIComponent(`Hello Nature Vital Center, I would like to visit or inquire about the ${loc.town} clinic.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 bg-[#25D366] text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-[#1ebe5d] transition-colors shadow-xs"

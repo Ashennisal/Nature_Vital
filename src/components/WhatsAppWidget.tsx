@@ -66,6 +66,14 @@ function openNow(branch: ClinicLocationType, now: Date) {
   return minutes >= 480 && minutes < (day === "Sat" && !longHours ? 840 : 1080);
 }
 
+function buildWhatsAppHandoverUrl(branch: ClinicLocationType, channel: Channel, message: string) {
+  const number = branch.whatsapp || "254727330332";
+  const text = channel === "appointments"
+    ? `Hello Nature Vital Center (${branch.town}), I would like to book a consultation. ${message}`
+    : `Hello Nature Vital Center (${branch.town}), I have an inquiry about your natural remedies. ${message}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+}
+
 export default function WhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [channel, setChannel] = useState<Channel>("appointments");
@@ -145,7 +153,6 @@ export default function WhatsAppWidget() {
           </div>
           {entries.filter((entry) => entry.channel === channel).map((entry) => {
             const branch = INITIAL_CLINIC_LOCATIONS.find((item) => item.id === entry.branchId);
-            const handover = `${entry.channel === "appointments" ? "Book Appointment" : "General Inquiries"} - ${entry.text}`;
             return <React.Fragment key={entry.id}>
               <div className="self-end bg-[#0b3d1d] text-white p-3 rounded-2xl rounded-tr-xs text-xs max-w-[88%] break-words">{entry.text}</div>
               <div className="bg-white p-3 rounded-2xl rounded-tl-xs text-xs text-gray-800 shadow-xs space-y-3">
@@ -172,7 +179,7 @@ export default function WhatsAppWidget() {
                   {entry.distance !== undefined && <p>{entry.distance.toFixed(1)} km {language === "sw" ? "kwa makadirio" : "approx. distance"}</p>}
                   <span className={`inline-block rounded-full px-2 py-1 font-semibold ${openNow(branch, now) ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-700"}`}>{openNow(branch, now) ? "Open Now" : "Closed Now"}</span>
                   <p>{branch.workingHours}</p>
-                  <a href={`https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(handover)}`} target="_blank" rel="noopener noreferrer" className="block rounded-lg bg-[#25D366] px-3 py-2 text-center font-bold text-[#0b3d1d]">Continue on WhatsApp ({branch.town})</a>
+                  <a href={buildWhatsAppHandoverUrl(branch, entry.channel, entry.text)} target="_blank" rel="noopener noreferrer" className="block rounded-lg bg-[#25D366] px-3 py-2 text-center font-bold text-[#0b3d1d]">Continue on WhatsApp ({branch.town})</a>
                   <button type="button" onClick={() => update(entry.id, { branchId: undefined, distance: undefined, showTown: true })} className="text-[#0b3d1d] underline cursor-pointer">{language === "sw" ? "Chagua tawi lingine" : "Choose another branch"}</button>
                 </div>}
               </div>

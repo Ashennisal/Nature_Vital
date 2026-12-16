@@ -181,7 +181,7 @@ export default function LocateCentresHome() {
               </button>
               <a
                 href={`https://wa.me/${activeLoc.whatsapp || "254757590590"}?text=${encodeURIComponent(
-                  `Hello Dr. Simon Kitusawa, I would like to book an in-person consultation at your ${activeLoc.town} clinic.`
+                  `Hello Nature Vital Center, I would like to book an in-person consultation at your ${activeLoc.town} clinic.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
