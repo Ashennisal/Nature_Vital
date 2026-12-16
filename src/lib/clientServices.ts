@@ -217,8 +217,8 @@ export const INITIAL_CLINIC_LOCATIONS: ClinicLocationType[] = [
     whatsapp: "254727330332",
     email: "nairobi@naturevitalcenter.com",
     workingHours: "Mon - Sat: 8:00 AM – 6:00 PM | Sun: 2:00 PM – 6:00 PM",
-    mapEmbedUrl: "https://maps.google.com/maps?q=Information%20House%20Nairobi%20CBD%20Kenya&t=&z=14&ie=UTF8&iwloc=&output=embed",
-    mapDirectionsUrl: "https://maps.google.com/?q=Information+House+Nairobi+CBD+Kenya",
+    mapEmbedUrl: "https://maps.google.com/maps?q=-1.2848333,36.8234722&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    mapDirectionsUrl: "https://maps.app.goo.gl/UXjTukdUe5aUckWMA",
     isHeadquarters: false,
   },
   {

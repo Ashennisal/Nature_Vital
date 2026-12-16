@@ -14,7 +14,7 @@ type Entry = {
 
 // Town-centre coordinates give an approximate straight-line distance.
 const coordinates: Record<string, [number, number]> = {
-  "loc-1": [-1.2864, 36.8172], "loc-2": [-1.3981, 36.9434],
+  "loc-1": [-1.2848333, 36.8234722], "loc-2": [-1.3981, 36.9434],
   "loc-3": [-1.5177, 37.2634], "loc-4": [-1.1495, 37.5266],
   "loc-5": [-1.7808, 37.6288], "loc-6": [-2.0758, 37.4778],
   "loc-7": [-2.2784, 37.8265], "loc-8": [-1.2643, 37.3187],
