@@ -132,9 +132,9 @@ export default function Header() {
           {/* Logo (Centered on Mobile, Left-aligned on Desktop) */}
           <div className="flex-1 flex justify-center lg:justify-start lg:flex-initial shrink-0">
             <a href="/" className="relative flex items-center group">
-              <div className="relative w-36 sm:w-44 md:w-48 h-12 sm:h-14 transition-transform group-hover:scale-[1.02]">
+              <div className="relative w-12 h-12 sm:w-14 sm:h-14 transition-transform group-hover:scale-[1.02]">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/nature-vital-logo.png"
                   alt="Nature Vital Wellness Centre Kenya"
                   fill
                   priority
@@ -276,9 +276,9 @@ export default function Header() {
           <div className="relative w-[85vw] max-w-[340px] h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto z-10 animate-in slide-in-from-left duration-300">
             {/* Drawer Top Bar */}
             <div className="p-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-20">
-              <div className="relative w-32 h-10">
+              <div className="relative w-10 h-10">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/nature-vital-logo.png"
                   alt="Nature Vital Logo"
                   fill
                   className="object-contain object-left"

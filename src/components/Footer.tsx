@@ -150,9 +150,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Col 1: Logo */}
           <div className="md:col-span-3 flex items-center md:items-start justify-center md:justify-start">
-            <Link href="/" className="relative w-48 h-32 block">
+            <Link href="/" className="relative w-32 h-32 block">
               <Image
-                src="/images/logo.png"
+                src="/images/nature-vital-logo.png"
                 alt="Nature Vital Wellness Center"
                 fill
                 priority
