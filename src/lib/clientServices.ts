@@ -211,8 +211,8 @@ export const INITIAL_CLINIC_LOCATIONS: ClinicLocationType[] = [
     id: "loc-1",
     town: "Nairobi CBD",
     name: "Nature Vital Nairobi Consultation Centre",
-    building: "Information House, 3rd Floor, Room 308",
-    address: "Hakati Road / Mfangano Street Junction, Nairobi CBD, Kenya",
+    building: "KCS House, 2nd Floor",
+    address: "Mama Ngina Street, Nairobi CBD, Kenya",
     phone: "+254 727 330 332",
     whatsapp: "254727330332",
     email: "nairobi@naturevitalcenter.com",
@@ -742,6 +742,17 @@ export const ClientServices = {
       } else {
         listToUse = saved;
       }
+    }
+
+    const hasOldNairobiAddress = Array.isArray(saved) && saved.some(
+      (location) => location.id === "loc-1" &&
+        /information house/i.test(`${location.building || ""} ${location.address || ""}`)
+    );
+    if (hasOldNairobiAddress) {
+      listToUse = listToUse.map((location) =>
+        location.id === "loc-1" ? { ...INITIAL_CLINIC_LOCATIONS[0] } : location
+      );
+      setItem(STORAGE_KEYS.LOCATIONS, listToUse);
     }
 
     // Sanitize embed URLs and town names

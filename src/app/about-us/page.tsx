@@ -26,7 +26,7 @@ import {
   Globe,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { ClientServices, ClinicLocationType, INITIAL_CLINIC_LOCATIONS } from "@/lib/clientServices";
+import { ClientServices, ClinicLocationType, INITIAL_CLINIC_LOCATIONS, formatGoogleMapsEmbedUrl, formatGoogleMapsDirectionsUrl } from "@/lib/clientServices";
 
 const ALKALINE_FOODS = [
   "Green leafy vegetables (spinach, kale, amaranth)",
@@ -544,17 +544,9 @@ export default function AboutUsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {clinicLocations.map((clinic, idx) => {
-              const mapUrl =
-                clinic.mapEmbedUrl ||
-                `https://maps.google.com/maps?q=${encodeURIComponent(
-                  `${clinic.building || ""} ${clinic.address || ""} ${clinic.town || "Kenya"}`
-                )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-
-              const directionsUrl =
-                clinic.mapDirectionsUrl ||
-                `https://maps.google.com/?q=${encodeURIComponent(
-                  `${clinic.name || ""} ${clinic.building || ""} ${clinic.town || "Kenya"}`
-                )}`;
+              const fallbackAddress = `${clinic.building || ""} ${clinic.address || ""} ${clinic.town || "Kenya"}`;
+              const mapUrl = formatGoogleMapsEmbedUrl(clinic.mapEmbedUrl, fallbackAddress);
+              const directionsUrl = formatGoogleMapsDirectionsUrl(clinic.mapDirectionsUrl, fallbackAddress);
 
               return (
                 <div
